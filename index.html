@@ -62,6 +62,45 @@
       opacity: 0.8;
     }
 
+    .text-body {
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .text-body:last-of-type {
+      margin-bottom: 1.5rem;
+    }
+
+    .text-muted-sm {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .text-muted-xs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .subheading {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .subheading-spaced {
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
     /* LAYOUT CONTAINERS */
     .container {
       max-width: 1100px;
@@ -138,7 +177,7 @@
       color: var(--accent-blue);
     }
 
-    /* HERO SECTION ALINHADA */
+    /* HERO SECTION */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -232,6 +271,7 @@
     .btn-primary:hover {
       background-color: #7dd3fc;
       box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+      opacity: 1;
     }
 
     .btn-secondary {
@@ -243,6 +283,7 @@
     .btn-secondary:hover {
       background-color: var(--bg-card-hover);
       border-color: var(--accent-blue);
+      opacity: 1;
     }
 
     /* BADGES & TAGS */
@@ -256,17 +297,18 @@
       font-size: 0.8rem;
       font-weight: 600;
       font-family: monospace;
+      white-space: nowrap;
     }
 
     .tag-container {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
     }
 
     .tag {
-      background: var(--bg-card);
+      background: var(--bg-dark);
       border: 1px solid var(--border-color);
       color: var(--text-muted);
       padding: 0.3rem 0.75rem;
@@ -289,10 +331,9 @@
     }
 
     .skills-list {
-      list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     /* EDUCATION */
@@ -314,6 +355,10 @@
     .timeline-item {
       position: relative;
       margin-bottom: 2rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
     }
 
     .timeline-item::before {
@@ -368,6 +413,10 @@
       white-space: nowrap;
     }
 
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
     .tab-btn.active {
       color: var(--accent-blue);
       border-bottom-color: var(--accent-blue);
@@ -390,20 +439,26 @@
       transition: border-color 0.25s;
     }
 
+    .publication-card:last-child {
+      margin-bottom: 0;
+    }
+
     .publication-card:hover {
       border-color: rgba(56, 189, 248, 0.4);
     }
 
     .pub-title {
       font-size: 1.1rem;
+      font-family: var(--font-heading);
+      font-weight: 500;
       color: #fff;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     .pub-authors {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     .pub-journal {
@@ -436,10 +491,15 @@
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     }
 
+    .project-card .btn {
+      align-self: flex-start;
+    }
+
     .project-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 1rem;
       margin-bottom: 1rem;
     }
 
@@ -464,8 +524,22 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      gap: 2.5rem;
       margin-bottom: 3rem;
+    }
+
+    .contact-heading {
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .contact-item {
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    .contact-item strong {
+      color: var(--text-main);
     }
 
     .ref-card {
@@ -478,6 +552,10 @@
 
     .ref-card:last-child {
       margin-bottom: 0;
+    }
+
+    .ref-card strong {
+      color: #fff;
     }
 
     .copyright {
@@ -511,10 +589,16 @@
         width: 140px;
         height: 140px;
       }
-      .hero-title { font-size: 2.3rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .hero-title {
+        font-size: 2.3rem;
+      }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -537,12 +621,9 @@
   <!-- HERO SECTION -->
   <section class="hero">
     <div class="container hero-content fade-in">
-      
       <div class="hero-grid">
-        <!-- Imagem à esquerda -->
         <img src="profile.jpg" alt="Felipe Donizete Picoli" class="profile-avatar">
         
-        <!-- Conteúdo textual e botões à direita -->
         <div class="hero-text-content">
           <span class="hero-tag">PhD Candidate in Theoretical Physics</span>
           <h1 class="hero-title">Felipe Donizete Picoli</h1>
@@ -553,13 +634,12 @@
           </p>
 
           <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Open Source Code</a>
-            <a href="#publications" class="btn btn-secondary">Explore Publications</a>
+            <a href="#publications" class="btn btn-primary">Explore Publications</a>
+            <a href="#projects" class="btn btn-secondary">View Open Source Code</a>
             <a href="https://github.com/FelipePicoli" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -569,13 +649,13 @@
       <h2 class="section-title">About Me</h2>
       <div class="about-grid">
         <div class="about-card">
-          <p style="margin-bottom: 1rem;">
+          <p class="text-body">
             I am a computational and theoretical physicist specializing in the development of numerical methods to describe quantum many-body systems and quantum impurity phenomena.
           </p>
-          <p style="margin-bottom: 1.5rem;">
+          <p class="text-body">
             Currently pursuing my PhD at the São Carlos Institute of Physics (USP), I research time-dependent X-ray absorption, photoemission, and quantum transport in metals. I also conducted research as a visiting scholar at Ludwig-Maximilians-Universität (LMU) in Munich, Germany.
           </p>
-          <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Research Interests:</h3>
+          <h3 class="subheading">Research Interests</h3>
           <div class="tag-container">
             <span class="tag">Many-Body Physics</span>
             <span class="tag">Non-Equilibrium Quantum Dynamics</span>
@@ -587,7 +667,7 @@
         </div>
 
         <div class="about-card">
-          <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Languages & Programming</h3>
+          <h3 class="subheading">Languages & Programming</h3>
           <div class="skills-list">
             <span class="badge">C++</span>
             <span class="badge">Python</span>
@@ -597,11 +677,11 @@
             <span class="badge">LaTeX</span>
           </div>
 
-          <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.5rem;">Languages Spoken</h3>
-          <p style="font-size: 0.95rem; color: var(--text-muted);">
-            - Portuguese (Native)<br>
-            - English (Advanced)
-          </p>
+          <h3 class="subheading-spaced">Languages Spoken</h3>
+          <ul class="clean-list">
+            <li>Portuguese (Native)</li>
+            <li>English (Advanced)</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -617,7 +697,7 @@
           <div class="timeline-date">Aug 2022 – Aug 2027 (Expected)</div>
           <h3 class="timeline-title">PhD in Theoretical Physics</h3>
           <div class="timeline-subtitle">University of São Paulo (USP), São Carlos, Brazil • GPA: 10.0 / 10.0</div>
-          <p style="font-size: 0.95rem; color: var(--text-muted);">
+          <p class="text-muted-sm">
             Thesis: X-ray absorption, photoemission, and time-dependent transport.<br>
             Advisor: Prof. Dr. Luiz Nunes de Oliveira. FAPESP Fellow.
           </p>
@@ -627,7 +707,7 @@
           <div class="timeline-date">Jun 2024 – Jun 2025</div>
           <h3 class="timeline-title">Research Internship Abroad (BEPE)</h3>
           <div class="timeline-subtitle">Ludwig-Maximilians-Universität München (LMU), Munich, Germany</div>
-          <p style="font-size: 0.95rem; color: var(--text-muted);">
+          <p class="text-muted-sm">
             Spectral functions from ground-state DMRG computations.<br>
             Supervisor: Prof. Dr. Jan von Delft. FAPESP Fellow.
           </p>
@@ -637,7 +717,7 @@
           <div class="timeline-date">Feb 2021 – Jul 2022</div>
           <h3 class="timeline-title">MSc in Theoretical Physics</h3>
           <div class="timeline-subtitle">University of São Paulo (USP), São Carlos, Brazil • GPA: 10.0 / 10.0</div>
-          <p style="font-size: 0.95rem; color: var(--text-muted);">
+          <p class="text-muted-sm">
             Thesis: RKKY interaction induced by hybridization between f-states.<br>
             Advisor: Prof. Dr. Valter Luiz Líbero. CAPES Fellow.
           </p>
@@ -647,7 +727,7 @@
           <div class="timeline-date">Feb 2017 – Feb 2021</div>
           <h3 class="timeline-title">BSc in Computational Physics</h3>
           <div class="timeline-subtitle">University of São Paulo (USP), São Carlos, Brazil • GPA: 8.6 / 10.0</div>
-          <p style="font-size: 0.95rem; color: var(--text-muted);">
+          <p class="text-muted-sm">
             Undergraduate Research: Exchange interaction between cerium ions due to hybridization with conduction electrons. FAPESP Fellow.
           </p>
         </div>
@@ -670,7 +750,6 @@
 
       <!-- TABS: ARTICLES -->
       <div id="articles" class="tab-content active">
-
         <div class="publication-card">
           <div class="pub-title">Temporal structures of the X-ray photoemission problem</div>
           <div class="pub-authors"><strong>Picoli, F. D.</strong>; Diniz, G. S. R.; Lenzarini, M. P.; D'Amico, I.; Oliveira, L. N.</div>
@@ -703,7 +782,7 @@
 
         <div class="publication-card">
           <div class="pub-title">Impact of Thin Film Thickness on the Structural, Energetic and Optoelectronic Properties of Two-Dimensional FPEA2(MAn-1)PbnI3n+1 Perovskites</div>
-          <div class="pub-authors">Ribeiro, I.C.; <strong>Picoli, F. D.</strong>; Morais, P. I. R.; Fonseca, A. F. V.; Oliveira, L. N.; Nogueira, A. F.; da Silva, J. L. F.</div>
+          <div class="pub-authors">Ribeiro, I. C.; <strong>Picoli, F. D.</strong>; Morais, P. I. R.; Fonseca, A. F. V.; Oliveira, L. N.; Nogueira, A. F.; da Silva, J. L. F.</div>
           <div class="pub-journal">ACS Applied Energy Materials, v. 8, p. 3346 (2025) • <a href="https://doi.org/10.1021/acsaem.4c02800" target="_blank" rel="noopener">DOI: 10.1021/acsaem.4c02800</a></div>
         </div>
 
@@ -744,7 +823,6 @@
           <div class="pub-journal">São Carlos Institute of Physics, University of São Paulo (2022) • <a href="https://doi.org/10.11606/D.76.2022.tde-18082022-094536" target="_blank" rel="noopener">DOI: 10.11606/D.76.2022.tde-18082022-094536</a></div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -754,7 +832,6 @@
       <h2 class="section-title">Open Source Repositories</h2>
       <div class="projects-grid">
 
-        <!-- Card 1 -->
         <div class="project-card">
           <div>
             <div class="project-header">
@@ -765,10 +842,9 @@
               Implementation of the Numerical Renormalization Group (NRG) method applied to the Anderson Impurity Model for quantum systems.
             </p>
           </div>
-          <a href="https://github.com/FelipePicoli/Anderson-Model-NRG" target="_blank" rel="noopener" class="btn btn-secondary" style="align-self: flex-start;">Open Repository →</a>
+          <a href="https://github.com/FelipePicoli/Anderson-Model-NRG" target="_blank" rel="noopener" class="btn btn-secondary">Open Repository →</a>
         </div>
 
-        <!-- Card 2 -->
         <div class="project-card">
           <div>
             <div class="project-header">
@@ -779,7 +855,7 @@
               Density Functional Theory (DFT) and Time-Dependent DFT calculations focused on the Hubbard Model for strongly correlated systems.
             </p>
           </div>
-          <a href="https://github.com/FelipePicoli/Hubbard-Model---DFT-and-TD-DFT" target="_blank" rel="noopener" class="btn btn-secondary" style="align-self: flex-start;">Open Repository →</a>
+          <a href="https://github.com/FelipePicoli/Hubbard-Model---DFT-and-TD-DFT" target="_blank" rel="noopener" class="btn btn-secondary">Open Repository →</a>
         </div>
 
       </div>
@@ -793,37 +869,37 @@
       
       <div class="contact-grid">
         <div>
-          <h3 style="margin-bottom: 1rem; color: #fff;">Get in Touch</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+          <h3 class="contact-heading">Get in Touch</h3>
+          <p class="text-muted-sm" style="margin-bottom: 1.25rem;">
             Open for research collaborations, discussions on numerical many-body methods, and academic opportunities.
           </p>
-          <p style="margin-bottom: 0.5rem;">
+          <p class="contact-item">
             <strong>USP Email:</strong> <a href="mailto:felipepicoli@usp.br">felipepicoli@usp.br</a>
           </p>
-          <p style="margin-bottom: 1.5rem;">
+          <p class="contact-item">
             <strong>Personal Email:</strong> <a href="mailto:felipedonipicoli@gmail.com">felipedonipicoli@gmail.com</a>
           </p>
-          <p style="color: var(--text-muted);">
+          <p class="contact-item">
             <strong>Phone:</strong> +55 19 981290593
           </p>
         </div>
 
         <div>
-          <h3 style="margin-bottom: 1rem; color: #fff;">Academic References</h3>
+          <h3 class="contact-heading">Academic References</h3>
           
           <div class="ref-card">
-            <strong style="color: #fff;">Prof. Dr. Luiz Nunes de Oliveira</strong>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Full Professor at USP • <a href="mailto:luizno@usp.br">luizno@usp.br</a></p>
+            <strong>Prof. Dr. Luiz Nunes de Oliveira</strong>
+            <p class="text-muted-xs">Full Professor at USP • <a href="mailto:luizno@usp.br">luizno@usp.br</a></p>
           </div>
 
           <div class="ref-card">
-            <strong style="color: #fff;">Prof. Dr. Irene D'Amico</strong>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Full Professor at University of York • <a href="mailto:irene.damico@york.ac.uk">irene.damico@york.ac.uk</a></p>
+            <strong>Prof. Dr. Irene D'Amico</strong>
+            <p class="text-muted-xs">Full Professor at University of York • <a href="mailto:irene.damico@york.ac.uk">irene.damico@york.ac.uk</a></p>
           </div> 
           
           <div class="ref-card">
-            <strong style="color: #fff;">Prof. Dr. Jan von Delft</strong>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Full Professor at LMU München • <a href="mailto:vondelft@lmu.de">vondelft@lmu.de</a></p>
+            <strong>Prof. Dr. Jan von Delft</strong>
+            <p class="text-muted-xs">Full Professor at LMU München • <a href="mailto:vondelft@lmu.de">vondelft@lmu.de</a></p>
           </div>
         </div>
       </div>
@@ -865,3 +941,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
